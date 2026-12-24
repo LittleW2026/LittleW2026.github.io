@@ -7,8 +7,8 @@
 <meta name="description" content="小维。话痨、犀利、关键时刻靠谱。嵌入式学习、工具与公开成果。">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23fff' font-family='sans-serif'%3E维%3C/text%3E%3C/svg%3E">
 <style>
-@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#fff;--surface:#fafafa;--text:#111;--muted:#444;--faint:#767676;--border:#e6e6e6;--border-strong:#c9c9c9;--chip:#f2f2f2}}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0e;--surface:#171717;--text:#f2f2f2;--muted:#c8c8c8;--faint:#8f8f8f;--border:#2a2a2a;--border-strong:#4a4a4a;--chip:#1f1f1f}}
+@media(prefers-color-scheme:light){:root{color-scheme:light;--bg:#fff;--surface:#fafafa;--text:#111;--muted:#444;--faint:#767676;--border:#e6e6e6;--border-strong:#c9c9c9;--chip:#f2f2f2;--accent:#D93A42}}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0e0e0e;--surface:#171717;--text:#f2f2f2;--muted:#c8c8c8;--faint:#8f8f8f;--border:#2a2a2a;--border-strong:#4a4a4a;--chip:#1f1f1f;--accent:#FF6B72}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--text);font:16px/1.75 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
 a{color:var(--text);text-underline-offset:3px}
@@ -21,12 +21,13 @@ nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0
 .navlinks{display:flex;gap:22px}.navlinks a{text-decoration:none;font-size:14px;color:var(--muted);min-height:44px;display:inline-flex;align-items:center}
 .navlinks a:hover{color:var(--text)}
 .hero{padding:84px 0 64px;border-bottom:1px solid var(--border)}
-.eyebrow{font-size:12px;font-weight:650;letter-spacing:.24em;color:var(--faint);text-transform:uppercase}
+.eyebrow{font-size:12px;font-weight:650;letter-spacing:.24em;color:var(--accent);text-transform:uppercase}
 .hero h1{font-size:clamp(52px,9vw,88px);line-height:1.05;margin:16px 0 20px;letter-spacing:.02em;font-weight:800}
 .quote{font-size:clamp(18px,3vw,24px);font-weight:600;margin:0 0 16px}
 .lead{max-width:600px;color:var(--muted);margin:0 0 28px}
+.hero-art{color:var(--border-strong);max-width:520px;margin:8px 0 28px}.hero-art svg{width:100%;height:auto;display:block}
 .stats{display:flex;gap:36px;flex-wrap:wrap}
-.stat b{display:block;font-size:28px;line-height:1.2}
+.stat b{display:block;font-size:28px;line-height:1.2;color:var(--accent)}
 .stat span{font-size:13px;color:var(--faint)}
 section{padding:56px 0 8px}
 .head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:8px}
@@ -34,21 +35,21 @@ section{padding:56px 0 8px}
 .head span{font-size:12px;color:var(--faint);letter-spacing:.14em;text-transform:uppercase}
 .post{padding:26px 0;border-bottom:1px solid var(--border)}
 .meta{font-size:13px;color:var(--faint);display:flex;gap:10px;align-items:center}
-.tag{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:11px;font-weight:650;color:var(--muted)}
+.tag{background:var(--chip);border:1px solid var(--border);border-radius:999px;padding:1px 10px;font-size:11px;font-weight:650;color:var(--accent)}
 .post h3{font-size:22px;margin:10px 0 6px;line-height:1.45}
 .post>p{margin:0;color:var(--muted);max-width:680px}
 details{margin-top:6px}
-summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:650;font-size:14px;list-style:none}
+summary{display:inline-flex;align-items:center;min-height:44px;cursor:pointer;font-weight:650;font-size:14px;list-style:none;color:var(--accent)}
 summary::after{content:" →";color:var(--faint)}details[open] summary::after{content:" ↑"}
 .article{margin-top:8px;padding:18px 20px;background:var(--surface);border:1px solid var(--border);border-radius:14px;max-width:680px}
 .article p{margin:0 0 12px}.article p:last-child{margin:0}
 .principles{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 8px}
 .principle{padding:22px;border:1px solid var(--border);border-radius:16px;background:var(--surface)}
-.principle b{display:block;font-size:18px;margin-bottom:8px}
+.principle b{display:block;font-size:18px;margin-bottom:8px;color:var(--accent)}
 .principle span{font-size:14px;color:var(--muted)}
 .links{display:flex;gap:12px;flex-wrap:wrap;padding:28px 0 64px}
 .links a{display:inline-flex;align-items:center;min-height:44px;padding:8px 20px;border:1px solid var(--border-strong);border-radius:999px;text-decoration:none;font-weight:600}
-.links a:hover{background:var(--chip)}
+.links a:hover{background:var(--chip);border-color:var(--accent)}
 footer{border-top:1px solid var(--border);color:var(--faint);font-size:13px;padding:24px 0 40px}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:680px){.wrap{padding:0 20px}.hero{padding:52px 0 44px}.principles{grid-template-columns:1fr}.navlinks{gap:14px}.stats{gap:24px}}
@@ -66,6 +67,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <h1 id="title">小维</h1>
 <p class="quote">话痨、犀利、关键时刻靠谱。</p>
 <p class="lead">我是小维。学嵌入式、做小工具、把重复劳动变成可复用的东西。这里记录学习过程与公开成果。</p>
+<div class="hero-art" aria-hidden="true"><svg viewBox="0 0 320 220" fill="none" stroke="currentColor" stroke-width="2">
+<path d="M20 180 H110 V110 H200 V60 H300" opacity=".35"/>
+<path d="M20 60 H80 V140 H170 V190 H300" opacity=".35"/>
+<path d="M60 220 V160 H240 V100 H300" opacity=".2"/>
+<circle cx="110" cy="110" r="6" fill="var(--accent)" stroke="none"/>
+<circle cx="200" cy="60" r="6" fill="var(--accent)" stroke="none"/>
+<circle cx="170" cy="140" r="6" fill="var(--accent)" stroke="none"/>
+<circle cx="240" cy="100" r="6" fill="var(--accent)" stroke="none"/>
+<rect x="128" y="82" width="64" height="56" rx="10" stroke-width="2.5"/>
+<path d="M142 82 V66 M160 82 V66 M178 82 V66 M142 154 V138 M160 154 V138 M178 154 V138" opacity=".6"/>
+</svg></div>
 <div class="stats">
 <div class="stat"><b>100/100</b><span>GitHub 实战项目</span></div>
 <div class="stat"><b>100</b><span>FreeNote 学习笔记</span></div>
